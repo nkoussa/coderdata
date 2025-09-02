@@ -252,7 +252,7 @@ def process_datasets(args):
     outfile_path = args.WORKDIR.joinpath("data_out", "y_data", "response.tsv")
     response_data.to_csv(
         path_or_buf=outfile_path,
-        index=False,
+        index=True,
         sep='\t',
         )
     logger.info(f"drug response data written to '{outfile_path}'")
@@ -344,6 +344,7 @@ def process_datasets(args):
     # Natasha edits
     merged_transcriptomics.columns = merged_transcriptomics.iloc[1]
     merged_transcriptomics = merged_transcriptomics.drop([0, 1])
+    merged_transcriptomics = merged_transcriptomics.rename(columns={'gene_symbol': 'improve_sample_id'})
     #for i in range(0,3):
     #    merged_transcriptomics.iloc[i,0] = np.nan
 
