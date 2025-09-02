@@ -246,6 +246,8 @@ def process_datasets(args):
         inplace=True,
         )
     response_data['improve_sample_id'] = "SAMPLE-ID-" + response_data['improve_sample_id'].astype(int).astype(str)
+    # adds 'split_id' column
+    response_data = response_data.reset_index().rename(columns={'index': 'split_id'})
     # exporting the drug response data to 'y_data/response.tsv'
     outfile_path = args.WORKDIR.joinpath("data_out", "y_data", "response.tsv")
     response_data.to_csv(
@@ -339,8 +341,11 @@ def process_datasets(args):
 
     merged_transcriptomics = merged_transcriptomics[merged_transcriptomics['entrez_id'] != 0]
     merged_transcriptomics = merged_transcriptomics.fillna(0).T.reset_index()
-    for i in range(0,3):
-        merged_transcriptomics.iloc[i,0] = np.nan
+    # Natasha edits
+    merged_transcriptomics.columns = merged_transcriptomics.iloc[1]
+    merged_transcriptomics = merged_transcriptomics.drop([0, 1])
+    #for i in range(0,3):
+    #    merged_transcriptomics.iloc[i,0] = np.nan
 
     # writing the expression datatable to '/x_data/*_expression.tsv'
     outfile_path = args.WORKDIR.joinpath(
